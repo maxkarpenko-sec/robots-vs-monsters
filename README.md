@@ -1,6 +1,6 @@
 # Роботи проти монстрів
 
-Гра для телефонів, версія 1.0.2. Монстри полізли знизу, роботи йдуть униз поверх за поверхом. Можна грати самому або з друзями в одному Wi-Fi, до чотирьох гравців.
+Гра для телефонів, версія 1.1. Монстри полізли знизу, роботи йдуть униз поверх за поверхом. Можна грати самому або з друзями в одному Wi-Fi, до чотирьох гравців.
 
 **Одна адреса для всіх телефонів: https://maxkarpenko-sec.github.io/robots-vs-monsters/**
 
@@ -12,7 +12,7 @@
 
 # Robots vs Monsters
 
-A game for phones, version 1.0.2. Monsters climbed out of the ground, robots go down floor after floor. Play alone or with friends in the same Wi-Fi, up to four players.
+A game for phones, version 1.1. Monsters climbed out of the ground, robots go down floor after floor. Play alone or with friends in the same Wi-Fi, up to four players.
 
 **One address for every phone: https://maxkarpenko-sec.github.io/robots-vs-monsters/**
 
