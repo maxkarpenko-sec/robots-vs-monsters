@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Роботи проти монстрів</title>
+<!-- The game as a website that behaves like an app. Owner: release. Built by web/make.mjs, lies on GitHub Pages.
+     This page is the frame around the game (g/<version>/index.html in an iframe): it lays the game on its side when the phone holds the window upright (an iPhone with locked rotation), passes on the edges of the screen, keeps the files for days without internet (sw.js), brings new versions, and tells an iPhone in Safari how to put the icon on the Home Screen. -->
+<meta name="description" content="Гра про роботів, які спускаються під Марс поверх за поверхом і б’ють монстрів. Безкоштовно, без реклами, самому або з друзями. На iPhone грається з іконки, на Android ставиться файлом.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Роботи"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#211029"><meta name="color-scheme" content="dark">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Роботи проти монстрів"><meta property="og:description" content="Монстри полізли знизу. Роботи йдуть униз. Безкоштовна гра для iPhone, Android і браузера."><meta property="og:image" content="https://maxkarpenko-sec.github.io/robots-vs-monsters/cover.jpg"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="500"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Big;font-weight:900;font-display:swap;src:url(g/1.0.2/fonts/sofia-sans-extra-condensed-cyrillic-900-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Big;font-weight:900;font-display:swap;src:url(g/1.0.2/fonts/sofia-sans-extra-condensed-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Txt;font-weight:700;font-display:swap;src:url(g/1.0.2/fonts/sofia-sans-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Txt;font-weight:700;font-display:swap;src:url(g/1.0.2/fonts/sofia-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#0b0f1a;--paper:#fff4d6;--gold:#ffcb3d;--gold2:#e08a12;--teal:#2fe0c8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0a0e17;-webkit-text-size-adjust:100%;text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#game{position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#0a0e17;transform-origin:0 0;touch-action:manipulation}
+#edge{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+[hidden]{display:none!important}
+/* the first page: the poster, the name of the game over its lower edge, and one plate with what to do */
+#first{position:fixed;inset:0;display:grid;grid-template-rows:minmax(150px,1fr) auto;background:#5a1626;color:var(--ink);font:700 17px/1.25 Txt,system-ui,sans-serif;overflow:hidden auto;-webkit-overflow-scrolling:touch;user-select:none}
+#art{position:relative;min-height:0;background:#8d2420 url(poster.jpg) 50% 76%/cover no-repeat}
+#name{position:absolute;left:0;right:0;bottom:-16px;z-index:1;margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .16em;padding:0 10px;font:900 clamp(46px,min(16vw,12vh),92px)/.84 Big,"Arial Narrow",system-ui,sans-serif;text-align:center;text-transform:uppercase;color:#fff;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;text-shadow:0 .08em 0 var(--ink);transform:rotate(-2.5deg)}
+#name b{color:var(--gold);font-weight:900}#name i{font-style:normal;font-size:.62em}#name em{font-style:normal;color:var(--teal)}
+#plate{position:relative;display:grid;gap:11px;justify-items:stretch;width:min(100%,520px);margin:0 auto;padding:30px max(18px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:var(--paper);border:4px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0}
+#plate h2{margin:0;font:900 34px/.95 Big,"Arial Narrow",system-ui,sans-serif;text-wrap:balance}
+#plate p{margin:0;text-wrap:pretty}#lead{color:#4a3a22;font-size:16px}
+#steps{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:n}
+#steps li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr) 50px;align-items:center;gap:10px;min-height:50px}
+#steps li::before{content:counter(n);font:900 40px/1 Big,sans-serif;color:var(--gold2);-webkit-text-stroke:.12em var(--ink);paint-order:stroke fill;text-align:center}
+#steps b{white-space:nowrap}#steps svg,#steps img{display:block;width:50px;height:50px;border:3px solid var(--ink);border-radius:13px;background:#fff}
+.key{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin:0;padding:4px 14px 11px;border:4px solid var(--ink);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.5) 0 4px,transparent 4px),linear-gradient(180deg,var(--gold) 0 calc(100% - 8px),var(--gold2) calc(100% - 8px));color:#1d1206;font:900 31px/1 Big,"Arial Narrow",system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.key:active{padding-top:9px;padding-bottom:6px}.key:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.key.low{min-height:46px;padding:2px 14px 7px;font-size:24px;background:linear-gradient(180deg,#e9d7a6 0 calc(100% - 6px),#c9b27a calc(100% - 6px))}
+#steps.one li{grid-template-columns:minmax(0,1fr) 50px}#steps.one li::before{content:none}
+#row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+@media (min-aspect-ratio:1/1){#first{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,440px);align-items:stretch}#art{background-position:50% 40%;overflow:hidden}#name{bottom:14px;flex-wrap:nowrap;font-size:min(5vw,64px)}#plate{margin:0;align-content:center;padding:14px max(20px,env(safe-area-inset-right,0px)) 14px 20px;border:0;border-left:4px solid var(--ink);border-radius:0;overflow:hidden auto}#steps li{min-height:44px;grid-template-columns:28px minmax(0,1fr) 42px}#steps svg,#steps img{width:42px;height:42px}}
+@media (min-aspect-ratio:1/1) and (max-height:380px){#plate{gap:6px;padding-top:8px;padding-bottom:8px}#plate h2{font-size:28px}#lead{font-size:14px;line-height:1.15}#steps{gap:3px;margin:0}#steps li{min-height:40px;font-size:15px;line-height:1.12}#steps svg,#steps img{width:38px;height:38px}.key{min-height:50px;font-size:26px}.key.low{min-height:40px;font-size:21px}}
+@media (max-aspect-ratio:1/1) and (max-height:620px){#art{background-position:50% 48%}#name{flex-wrap:nowrap;bottom:-10px;font-size:min(10.6vw,44px)}#plate{gap:8px;padding-top:24px}#plate h2{font-size:29px}#lead{font-size:15px;line-height:1.18}#steps{gap:5px}#steps li{min-height:44px;font-size:16px}#steps svg,#steps img{width:42px;height:42px}.key{min-height:54px}}
+</style>
+</head>
+<body>
+<div id="edge"></div>
+<main id="first" hidden>
+  <div id="art"><h1 id="name"><b>Роботи</b><i>проти</i><em>монстрів</em></h1></div>
+  <section id="plate"><h2 id="head"></h2><p id="lead"></p><ol id="steps"></ol><div id="row"></div></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var V = '1.0.2', KEY = 'bezgarantii.save', APK = 'robots-vs-monsters.apk', $ = function (i) { return document.getElementById(i); }, ua = navigator.userAgent, nav = navigator;
+  var pad = /iPad/.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1), ios = pad || /iPhone|iPod/.test(ua), droid = /Android/.test(ua);
+  var icon = nav.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; // opened from the icon
+  var inside = ios && !icon && !!(window.TelegramWebviewProxy || (window.webkit && window.webkit.messageHandlers) || !/Safari\//.test(ua) || /FBAN|FBAV|Instagram|Line\//.test(ua)); // a browser inside another app: it cannot put an icon on the screen
+  var safari = +((/Version\/(\d+)/.exec(ua) || [])[1] || 0), phone = Math.min(screen.width, screen.height) < 600 && matchMedia('(pointer: coarse)').matches || /[?&]turn=1/.test(location.search);
+
+  var room = ((/[?&]room=([A-Za-z0-9]{4})(?![A-Za-z0-9])/.exec(location.search) || [])[1] || '').toUpperCase(), turn = /[?&]turn=1/.test(location.search); // room = a friend has sent the address of his room; turn = a check without a touch screen
+
+  // ---- language: the same choice as src/shared/i18n.ts. The names of the menu items are those of the phone, not of the game
+  var lang = ''; try { lang = ((JSON.parse(localStorage.getItem(KEY)) || {}).settings || {}).lang; } catch (e) {}
+  var tongues = [nav.language || ''].concat(nav.languages || []); if (lang !== 'uk' && lang !== 'en') { var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} lang = tongues.some(function (t) { return /^(uk|ru|be)\b/i.test(t); }) || /^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye)$/.test(zone) ? 'uk' : 'en'; }
+  var uk = lang === 'uk', ru = /^ru\b/i.test(tongues[0]), M = ru ? ['«Поделиться»', '«На экран „Домой“»', '«Добавить»'] : /^uk\b/i.test(tongues[0]) ? ['«Поширити»', '«На Початковий екран»', '«Додати»'] : ['“Share”', '“Add to Home Screen”', '“Add”'];
+  if (!uk) { document.documentElement.lang = 'en'; document.title = 'Robots vs Monsters'; $('name').innerHTML = '<b>Robots</b><i>vs</i><em>Monsters</em>'; document.querySelector('meta[name=apple-mobile-web-app-title]').content = 'Robots'; }
+
+  // ---- progress. Safari and the icon keep their things apart, so robots from the tab travel with the address that the icon remembers, and with a cookie (iOS copies cookies into a new icon)
+  var saved = function () { try { var s = JSON.parse(localStorage.getItem(KEY)); return !!(s && s.heroes && s.heroes.length); } catch (e) { return false; } };
+  var through = function (b, s) { return new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer().then(function (a) { return new Uint8Array(a); }); };
+  /** the same code as src/meta/carry.ts: RPM1. = packed, RPM0. = plain */
+  function pack(t) { var b = new TextEncoder().encode(t), b64 = function (u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }; return typeof CompressionStream === 'undefined' ? Promise.resolve('RPM0.' + b64(b)) : through(b, new CompressionStream('deflate')).then(function (z) { return 'RPM1.' + b64(z); }); }
+  function unpack(c) { var m = /RPM([01])\.([\w-]+)/.exec(c || ''); if (!m || c.length > 200000) return Promise.resolve(''); try { var s = atob(m[2].replace(/-/g, '+').replace(/_/g, '/')), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return (m[1] === '1' ? through(b, new DecompressionStream('deflate')) : Promise.resolve(b)).then(function (u) { var t = new TextDecoder().decode(u), o = JSON.parse(t); return o && o.heroes && o.heroes.length ? t : ''; }).catch(function () { return ''; }); } catch (e) { return Promise.resolve(''); } }
+  var dir = location.pathname.replace(/[^/]*$/, ''), cookie = function () { var l = document.cookie.split('; '), s = ''; for (var i = 0; i < 3; i++) for (var j = 0; j < l.length; j++) if (l[j].indexOf('rvm' + i + '=') === 0) s += l[j].slice(5); return s; };
+  var bake = function (c) { for (var i = 0; i < 3; i++) { var p = c.slice(i * 2500, i * 2500 + 2500); document.cookie = 'rvm' + i + '=' + p + ';path=' + dir + ';max-age=' + (p ? 172800 : 0) + ';samesite=strict;secure'; } };
+  /** the icon opens for the first time: take the robots along */
+  function fetchRobots() { if (saved()) return Promise.resolve(); return unpack(location.hash).then(function (t) { return t || unpack(cookie()); }).then(function (t) { if (t && !saved()) try { localStorage.setItem(KEY, t); } catch (e) {} bake(''); }).catch(function () {}); }
+  /** the page with the steps is open and there are robots: put them where the icon will find them */
+  function giveRobots() { if (!saved()) return; try { pack(localStorage.getItem(KEY)).then(function (c) { history.replaceState(null, '', '#r=' + c); if (c.length <= 7500) bake(c); }).catch(function () {}); } catch (e) {} }
+
+  // ---- new versions: sw.js of a newer version loads everything first and waits; the game offers it on its home page (src/client/app.ts), the next start takes it by itself
+  var reg = null, newer = '', asked = 0;
+  function hear(w) { var c = new MessageChannel(); c.port1.onmessage = function (e) { newer = String(e.data || ''); if (newer === V) newer = ''; }; w.postMessage('version', [c.port2]); }
+  function follow(r) { reg = r; if (r.waiting && r.active) hear(r.waiting); r.addEventListener('updatefound', function () { var w = r.installing; if (w) w.addEventListener('statechange', function () { if (w.state === 'installed' && r.active && r.active !== w) hear(w); }); }); }
+  function change(w) { return new Promise(function (ok) { var t = setTimeout(ok, 2500); nav.serviceWorker.addEventListener('controllerchange', function () { clearTimeout(t); ok(); }, { once: true }); w.postMessage('go'); }); }
+  function renew() { var w = reg && reg.waiting; if (w) change(w).then(function () { location.reload(); }); else location.reload(); }
+  function look() { if (reg && Date.now() - asked > 600000) { asked = Date.now(); reg.update().catch(function () {}); } }
+  function worker() { if (!nav.serviceWorker || !isSecureContext) return Promise.resolve(); return nav.serviceWorker.getRegistration().then(function (r) { if (r && r.waiting && r.active && !sessionStorage.getItem('mf.new')) { sessionStorage.setItem('mf.new', '1'); return change(r.waiting).then(function () { location.reload(); return new Promise(function () {}); }); } sessionStorage.removeItem('mf.new'); return nav.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (n) { asked = Date.now(); follow(n); }); }).catch(function () {}); }
+
+  // ---- the game lies on its side
+  var f = null, was = '';
+  function typing() { try { var a = f.contentDocument.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'range'; } catch (e) { return false; } }
+  function fit() {
+    if (!f) return; var W = innerWidth, H = innerHeight; if (!W || !H || (typing() && f.dataset.w === String(W))) return; /* only the keyboard has come */ f.dataset.w = String(W);
+    var up = phone && H > W, s = f.style, stood = s.transform === 'none'; s.width = (up ? H : W) + 'px'; s.height = (up ? W : H) + 'px'; s.transform = up ? 'translateX(' + W + 'px) rotate(90deg)' : 'none'; // its top is the right edge of the phone: the phone lies with its own top to the left
+    var c = getComputedStyle($('edge')), T = c.paddingTop, R = c.paddingRight, B = c.paddingBottom, L = c.paddingLeft, e = up ? [R, B, L, T] : [T, R, B, L], now = e.join() + up; try { var d = f.contentDocument, r = d && d.documentElement; if (!r || !f.contentWindow.location.pathname.match(/\/g\//)) return; if (now === was && r.style.getPropertyValue('--st')) return; was = now; ['--st', '--sr', '--sb', '--sl'].forEach(function (k, i) { r.style.setProperty(k, e[i]); }); r.classList.toggle('turned', up); f.contentWindow.dispatchEvent(new Event('resize')); if (up && stood) lay(); } catch (x) {}
+  }
+  /** Safari's engine measures what can be seen of the frame when it is turned for the first time; done before the game was there, it would leave a third of it unpainted. So it is laid down once more */
+  function lay() { if (!f || !/rotate/.test(f.style.transform)) return; var s = f.style, t = s.transform; s.visibility = 'hidden'; s.transform = 'none'; void f.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { s.transform = t; s.visibility = ''; fit(); }); }); }
+  function fitSoon() { fit(); [60, 300, 800, 1600].forEach(function (t) { setTimeout(fit, t); }); }
+  function play() {
+    if (f) return; $('first').hidden = true; if (location.hash || room) history.replaceState(null, '', location.pathname + (turn ? '?turn=1' : '')); // a second opening must not knock at a room that is long closed
+    f = document.createElement('iframe'); f.id = 'game'; f.title = document.title; f.allow = 'autoplay; fullscreen; screen-wake-lock; clipboard-read; clipboard-write; web-share; gamepad'; f.setAttribute('scrolling', 'no'); f.src = 'g/' + V + '/index.html' + (room ? '?room=' + room : ''); fit(); document.body.appendChild(f);
+    f.addEventListener('load', function () { was = ''; lay(); fitSoon(); try { f.contentWindow.focus(); f.contentWindow.addEventListener('focusout', function () { setTimeout(function () { if (!typing()) { scrollTo(0, 0); fit(); } }, 120); }); } catch (e) {} });
+    ['resize', 'orientationchange', 'pageshow'].forEach(function (n) { addEventListener(n, fitSoon); }); if (window.visualViewport) visualViewport.addEventListener('resize', fit); addEventListener('focus', function () { if (f && f.contentWindow) f.contentWindow.focus(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { fitSoon(); look(); } }); setInterval(function () { if (!document.hidden) look(); }, 60000);
+    if (icon && nav.storage && nav.storage.persist) nav.storage.persist().catch(function () {});
+  }
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }); document.addEventListener('touchmove', function (e) { if (f && e.cancelable) e.preventDefault(); }, { passive: false }); document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  /** what the game knows about this frame (Site in src/client/app.ts) */
+  window.__shell = { icon: icon, update: function () { return newer; }, renew: renew };
+
+  // ---- the first page
+  var SVG = function (p) { return '<svg viewBox="0 0 48 48" fill="none" stroke="#0b0f1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  var SHARE = SVG('<path d="M17 19h-3v19h20V19h-3M24 29V8M17.500 14.500 24 8l6.500 6.500"/>'), PLUS = SVG('<rect x="11" y="11" width="26" height="26" rx="7"/><path d="M24 18v12M18 24h12"/>'), DOTS = SVG('<g fill="#0b0f1a" stroke="none"><circle cx="13" cy="24" r="3.400"/><circle cx="24" cy="24" r="3.400"/><circle cx="35" cy="24" r="3.400"/></g>'), DOWN = SVG('<path d="M24 9v20M15.500 21.500 24 30l8.500-8.500M11 38h26"/>'), OK = SVG('<path d="m12 25 8.500 8.500L37 15.500"/>'), APP = '<img src="icon-180.png" alt="">';
+  var step = function (t, i) { return '<li><span>' + t + '</span>' + i + '</li>'; }, key = function (t, low, tap) { var b = document.createElement('button'); b.className = 'key' + (low ? ' low' : ''); b.type = 'button'; b.textContent = t; b.addEventListener('click', tap); return b; };
+  var here = function (low) { return key(uk ? 'Грати тут' : 'Play here', low, function () { var e = document.documentElement; if (!ios || pad) try { var p = (e.requestFullscreen || function () {}).call(e, { navigationUI: 'hide' }); if (p && p.then) p.then(function () { try { screen.orientation.lock('landscape').catch(function () {}); } catch (x) {} }).catch(function () {}); } catch (x) {} play(); }); };
+  function first() {
+    var H, L, S = '', R = $('row'), b = function (n) { return '<b>' + M[n] + '</b>'; };
+    if (room) { // the shortest way into the room: here and now, whatever browser this is
+      H = uk ? 'Друг кличе в гру' : 'A friend calls you'; L = uk ? 'Кімната ' + room + ' відкриється просто тут, ставити нічого не треба.' : 'Room ' + room + ' opens right here, there is nothing to install.'; var enter = here(false); enter.textContent = uk ? 'Зайти' : 'Join'; $('steps').before(enter); $('steps').classList.add('one');
+      S = step(uk ? 'Уже маєш гру? Відкрий її, тисни <b>«Разом»</b>, <b>«Увійти»</b> і набери <b>' + room + '</b>' : 'You have the game already? Open it, tap <b>“Co-op”</b>, <b>“Join”</b> and enter <b>' + room + '</b>', APP);
+    } else if (inside) {
+      H = uk ? 'Відкрий у Safari' : 'Open it in Safari'; L = uk ? 'Там гра ставиться на екран іконкою. У цьому вікні так не можна.' : 'There the game can be put on your screen as an icon. This window cannot do that.';
+      var go = document.createElement('a'); go.className = 'key'; go.href = 'x-safari-' + location.href.replace(/#.*/, ''); go.textContent = uk ? 'Відкрити Safari' : 'Open Safari'; $('steps').before(go);
+      S = step(uk ? 'Не відкрилось? Меню <b>•••</b>, далі <b>' + (ru ? '«Открыть в Safari»' : /^uk\b/i.test(tongues[0]) ? '«Відкрити в Safari»' : '“Open in Safari”') + '</b>' : 'Nothing happened? Menu <b>•••</b>, then <b>“Open in Safari”</b>', DOTS); $('steps').classList.add('one');
+      R.append(key(uk ? 'Копіювати' : 'Copy link', true, function () { var t = location.href.replace(/#.*/, ''), k = this, done = function () { k.textContent = uk ? 'Скопійовано' : 'Copied'; }; try { nav.clipboard.writeText(t).then(done, function () {}); } catch (e) {} }), here(true));
+    } else if (ios) {
+      H = uk ? 'Постав гру на екран' : 'Put the game on your screen'; L = uk ? 'Буде іконка, як у застосунку: гра на весь екран, працює без інтернету, роботи зберігаються.' : 'You get an icon like any app: the game fills the whole screen, works without internet and keeps your robots.';
+      var where = pad ? (uk ? 'вгорі' : 'at the top') : (uk ? 'внизу' : 'at the bottom'); S = (safari >= 26 && !pad ? step(uk ? 'Натисни <b>•••</b> внизу, потім ' + b(0) : 'Tap <b>•••</b> at the bottom, then ' + b(0), SHARE) : step(uk ? 'Натисни ' + b(0) + ' ' + where : 'Tap ' + b(0) + ' ' + where, SHARE)) + step(uk ? 'Прогорни вниз до ' + b(1) : 'Scroll down to ' + b(1), PLUS) + step(uk ? 'Натисни ' + b(2) + ' і грай з іконки' : 'Tap ' + b(2) + ' and play from the icon', APP);
+      R.append(here(true)); giveRobots(); document.addEventListener('visibilitychange', function () { if (!document.hidden && !f) giveRobots(); });
+    } else {
+      H = uk ? 'Гра на твій телефон' : 'The game for your phone'; L = uk ? 'Безкоштовно, без реклами. Нові версії приходять самі.' : 'Free, without ads. New versions come by themselves.';
+      var get = document.createElement('a'); get.className = 'key'; get.href = APK; get.setAttribute('download', APK); get.textContent = uk ? 'Завантажити' : 'Download'; $('steps').before(get);
+      S = step(uk ? 'Відкрий файл, коли завантажиться' : 'Open the file when it is here', DOWN) + step(uk ? 'Телефон спитає про встановлення: дозволь' : 'The phone asks about installing: allow it', OK); R.append(here(true));
+    }
+    $('head').textContent = H; $('lead').textContent = L; $('steps').innerHTML = S; $('first').hidden = false;
+  }
+  if (!ios) { var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); } // on iOS the icon must remember the address with the robots, a manifest would put its own there
+  if (!icon && location.hash) history.replaceState(null, '', location.pathname + location.search); // somebody else's robots in a link that was sent on
+  if (icon || !(ios || droid)) Promise.all([icon ? fetchRobots() : 0, worker()]).then(play); else { first(); worker(); }
+})();
+</script>
+</body>
+</html>
