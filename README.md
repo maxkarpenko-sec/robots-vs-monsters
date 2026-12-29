@@ -1,6 +1,6 @@
 # Роботи проти монстрів
 
-Гра для телефонів, версія 1.1.1. Монстри полізли знизу, роботи йдуть униз поверх за поверхом. Можна грати самому або з друзями через інтернет: чотири букви коду, айфон і Android разом, до чотирьох гравців. В одному Wi-Fi інтернет не потрібен.
+Гра для телефонів, версія 1.2 (файл для Android поки що 1.1.1). Монстри полізли знизу, роботи йдуть униз поверх за поверхом. Можна грати самому або з друзями через інтернет: чотири букви коду, айфон і Android разом, до чотирьох гравців. В одному Wi-Fi інтернет не потрібен. Хвилі завжди починаються з першої й не закінчуються. Мови: українська, російська, англійська, іспанська.
 
 **Одна адреса для всіх телефонів: https://maxkarpenko-sec.github.io/robots-vs-monsters/**
 
@@ -12,7 +12,7 @@
 
 # Robots vs Monsters
 
-A game for phones, version 1.1.1. Monsters climbed out of the ground, robots go down floor after floor. Play alone or with friends over the internet: a code of four letters, iPhone and Android together, up to four players. In the same Wi-Fi no internet is needed.
+A game for phones, version 1.2 (the Android file is still 1.1.1). Monsters climbed out of the ground, robots go down floor after floor. Play alone or with friends over the internet: a code of four letters, iPhone and Android together, up to four players. In the same Wi-Fi no internet is needed. Waves always start with the first one and never end. Languages: Ukrainian, Russian, English, Spanish.
 
 **One address for every phone: https://maxkarpenko-sec.github.io/robots-vs-monsters/**
 
