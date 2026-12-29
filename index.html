@@ -133,9 +133,11 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
       var where = pad ? (uk ? 'вгорі' : 'at the top') : (uk ? 'внизу' : 'at the bottom'); S = (safari >= 26 && !pad ? step(uk ? 'Натисни <b>•••</b> внизу, потім ' + b(0) : 'Tap <b>•••</b> at the bottom, then ' + b(0), SHARE) : step(uk ? 'Натисни ' + b(0) + ' ' + where : 'Tap ' + b(0) + ' ' + where, SHARE)) + step(uk ? 'Прогорни вниз до ' + b(1) : 'Scroll down to ' + b(1), PLUS) + step(uk ? 'Натисни ' + b(2) + ' і грай з іконки' : 'Tap ' + b(2) + ' and play from the icon', APP);
       R.append(here(true)); giveRobots(); document.addEventListener('visibilitychange', function () { if (!document.hidden && !f) giveRobots(); });
     } else {
-      H = uk ? 'Гра на твій телефон' : 'The game for your phone'; L = uk ? 'Безкоштовно, без реклами. Нові версії приходять самі.' : 'Free, without ads. New versions come by themselves.';
-      var get = document.createElement('a'); get.className = 'key'; get.href = APK; get.setAttribute('download', APK); get.textContent = uk ? 'Завантажити' : 'Download'; $('steps').before(get);
-      S = step(uk ? 'Відкрий файл, коли завантажиться' : 'Open the file when it is here', DOWN) + step(uk ? 'Телефон спитає про встановлення: дозволь' : 'The phone asks about installing: allow it', OK); R.append(here(true));
+      // the file for Android is older than the game here until it is signed again: so playing here comes first, the file second
+      H = uk ? 'Нова версія ' + V : 'New version ' + V; L = uk ? 'Грається просто тут, у браузері. Безкоштовно, без реклами.' : 'It plays right here, in the browser. Free, without ads.';
+      var home = ru ? '«Добавить на главный экран»' : /^uk\b/i.test(tongues[0]) ? '«Додати на головний екран»' : '“Add to Home screen”'; $('steps').before(here(false)); $('steps').classList.add('one');
+      S = step(uk ? 'Хочеш іконку? Меню браузера <b>⋮</b>, далі <b>' + home + '</b>' : 'Want an icon? Browser menu <b>⋮</b>, then <b>' + home + '</b>', APP);
+      var get = document.createElement('a'); get.className = 'key low'; get.href = APK; get.setAttribute('download', APK); get.textContent = uk ? 'Файл для Android, поки 1.1.1' : 'Android file, still 1.1.1'; R.append(get);
     }
     $('head').textContent = H; $('lead').textContent = L; $('steps').innerHTML = S; $('first').hidden = false;
   }
