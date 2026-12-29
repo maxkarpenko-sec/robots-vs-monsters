@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Роботи проти монстрів</title>
-<meta name="description" content="Robots vs Monsters: a 3D co-op shooter for phones, in the browser. Monsters climbed out of the ground, robots go down floor after floor and smash them: aliens in the desert of Mars, demons in a hell of machines, a big boss every five floors. Six robot classes, ten guns, skills, prestige, daily fights and rooms by code for friends. Low-poly cartoon look with dark outlines, touch sticks, short runs, Ukrainian and English.">
+<meta name="description" content="Robots vs Monsters: a 3D co-op shooter for phones, in the browser. Monsters climbed out of the ground, robots go down floor after floor and smash them: aliens in the desert of Mars, demons in a hell of machines, a big boss every five floors. Six robot classes, ten guns, skills, prestige, daily fights and rooms by code for friends. Low-poly cartoon look with dark outlines, touch sticks, short runs. Ukrainian, Russian, English and Spanish.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0e17">
 <meta name="color-scheme" content="dark">
@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0e17;touch-action:n
 </head>
 <body>
 <div id="app"><canvas id="view"></canvas><div id="hud"></div><div id="ctl"></div><div id="menu"></div><div id="boot"><span id="bootname"><b>Роботи</b><u>проти</u><em>монстрів</em></span><small id="bootmsg">Вони полізли знизу. Йди вниз.</small><i></i></div></div>
-<script>/* the first picture, before the game is loaded: the same choice of language as src/shared/i18n.ts */try{var l;try{l=(JSON.parse(localStorage.getItem('bezgarantii.save'))||{}).settings;l=l&&l.lang}catch(e){}if(l!=='uk'&&l!=='en')l=[navigator.language||''].concat(navigator.languages||[]).some(function(t){return/^(uk|ru|be)\b/i.test(t)})||/^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'uk':'en';if(l==='en'){document.documentElement.lang='en';document.title='Robots vs Monsters';document.getElementById('bootname').innerHTML='<b>Robots</b><u>vs</u><em>Monsters</em>';document.getElementById('bootmsg').textContent='They came from below. Go down.'}}catch(e){}</script>
+<script>/* the first picture, before the game is loaded: the same choice of language as src/shared/i18n.ts */try{var l,T={"en":["Robots vs Monsters","They came from below. Go down."],"ru":["Роботы против монстров","Они полезли снизу. Иди вниз."],"es":["Robots contra monstruos","Salieron de abajo. Baja tú."]};try{l=(JSON.parse(localStorage.getItem('bezgarantii.save'))||{}).settings;l=l&&l.lang}catch(e){}if(!/^(uk|en|ru|es)$/.test(l)){l='';[navigator.language||''].concat(navigator.languages||[]).some(function(t){return l=/^uk\b/i.test(t)?'uk':/^(ru|be|kk)\b/i.test(t)?'ru':/^es\b/i.test(t)?'es':''});if(!l)l=/^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'uk':'en'}if(T[l]){document.documentElement.lang=l;document.title=T[l][0];var w=T[l][0].split(' ');document.getElementById('bootname').innerHTML='<b>'+w[0]+'</b><u>'+w[1]+'</u><em>'+w[2]+'</em>';document.getElementById('bootmsg').textContent=T[l][1]}}catch(e){}</script>
 <script type="module" src="game.js"></script>
 </body>
 </html>
